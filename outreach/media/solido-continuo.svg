@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Un sólido deformable sometido a una carga</title><desc id="desc">Esquema de un sólido fijo a la izquierda, sometido a una carga hacia abajo, que se curva. Se señalan una tensión interna y un desplazamiento.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd6339"/></marker><marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#237187"/></marker></defs>
+<rect width="760" height="340" rx="18" fill="#f2f7f8"/>
+<path d="M106 100H450V240H106Z" fill="none" stroke="#a8b8ba" stroke-width="3" stroke-dasharray="8 7"/>
+<path d="M106 100 Q275 102 450 119 L450 259 Q275 240 106 240Z" fill="#cfe6e9" stroke="#237187" stroke-width="4"/>
+<path d="M94 84V256 M94 91l-14 14m14 7l-14 14m14 7l-14 14m14 7l-14 14m14 7l-14 14m14 7l-14 14m14 7l-14 14m14 7l-14 14" stroke="#536e74" stroke-width="4"/>
+<path d="M450 259v55" stroke="#bd6339" stroke-width="5" marker-end="url(#arrow)"/><text x="468" y="305" font-family="sans-serif" font-size="20" fill="#78452e">carga exterior</text>
+<path d="M300 180h62" stroke="#237187" stroke-width="4" marker-end="url(#blue)"/><circle cx="300" cy="180" r="5" fill="#237187"/><text x="234" y="210" font-family="sans-serif" font-size="20" fill="#194e5e">tensión interna</text>
+<path d="M470 100v19" stroke="#bd6339" stroke-width="4" marker-end="url(#arrow)"/><text x="485" y="105" font-family="sans-serif" font-size="20" fill="#78452e">desplazamiento</text>
+<text x="108" y="291" font-family="sans-serif" font-size="18" fill="#536e74">línea discontinua: forma inicial</text>
+</svg>

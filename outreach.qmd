@@ -1,0 +1,25 @@
+---
+title: "Outreach"
+description: "Sobre simulación numérica y sus diferentes aplicaciones."
+toc: false
+format:
+  html:
+    css: outreach/outreach.css
+---
+
+
+```{=html}
+<div class="outreach-list">
+  <article class="outreach-card">
+    <a class="outreach-card-image" href="outreach/edp-ingenieria-civil.html" aria-label="Leer ¿Por qué son importantes las EDP en ingeniería civil?">
+      <img src="outreach/media/inundacion-puente.jpg" alt="Puente dañado tras una inundación">
+    </a>
+    <div class="outreach-card-content">
+      <div class="outreach-tags"><span>Ingeniería civil</span><span>EDP</span><span>Docencia</span></div>
+      <h2><a href="outreach/edp-ingenieria-civil.html">El papel de las EDPs en problemas de ingeniería civil</a></h2>
+      <p>Un recorrido desde los retos de la ingeniería civil hasta las ecuaciones y las herramientas que nos ayudan a estudiarlos.</p>
+      <p class="outreach-date">01/12/2026</p>
+    </div>
+  </article>
+</div>
+```

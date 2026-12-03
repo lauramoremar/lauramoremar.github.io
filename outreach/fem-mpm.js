@@ -1,0 +1,13 @@
+(() => {
+  if (document.getElementById('fem-elements') && document.getElementById('fem-plot')) {
+  const input=document.getElementById('fem-elements'), output=document.getElementById('fem-count'), canvas=document.getElementById('fem-plot'), ctx=canvas.getContext('2d');
+  const f=x=>x*(1-x), X=x=>50+x*700, Y=y=>280-y*900;
+  function graph(){const n=+input.value;output.value=n;ctx.clearRect(0,0,800,330);ctx.strokeStyle='#a8b8ba';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(.29));ctx.lineTo(X(0),Y(0));ctx.lineTo(X(1),Y(0));ctx.stroke();ctx.strokeStyle='#263238';ctx.lineWidth=3;ctx.beginPath();for(let j=0;j<=300;j++){let x=j/300;j?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.stroke();ctx.strokeStyle='#c76128';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=n;i++){let x=i/n;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.stroke();ctx.fillStyle='#c76128';for(let i=0;i<=n;i++){let x=i/n;ctx.beginPath();ctx.arc(X(x),Y(f(x)),4,0,2*Math.PI);ctx.fill()}ctx.fillStyle='#435c63';ctx.font='16px sans-serif';ctx.fillText('0',X(0)-5,Y(0)+22);ctx.fillText('1',X(1)-5,Y(0)+22);ctx.fillText('x',X(1)+15,Y(0)+5)}
+  input.addEventListener('input',graph);graph();
+  }
+  const img=document.getElementById('mpm-phase'), text=document.getElementById('mpm-phase-text'), play=document.getElementById('mpm-play');let phase=0, cycle;
+  const phases=[['Transferencia','La información de los puntos materiales pasa a los nodos de la malla.','Información transferida de los puntos a la malla'],['Cálculo','Se resuelven las ecuaciones del movimiento en la malla.','Cálculo sobre la malla'],['Actualización','La información calculada se transfiere a los puntos y se actualizan sus posiciones.','Actualización de los puntos materiales'],['Restablecimiento','La malla puede restablecerse para el siguiente paso; los puntos conservan su estado.','Restablecimiento de la malla de fondo']];
+  function render(){let [title,desc,alt]=phases[phase];img.src='../assets/research-mpm/mpm-scheme/Phase'+(phase+1)+'.png';img.alt=alt;text.replaceChildren();const strong=document.createElement('strong');strong.textContent=(phase+1)+'. '+title+': ';text.append(strong,desc)}
+  function stop(){clearInterval(cycle);cycle=null;play.textContent='Reproducir ciclo'}
+  document.getElementById('mpm-prev').addEventListener('click',()=>{stop();phase=(phase+3)%4;render()});document.getElementById('mpm-next').addEventListener('click',()=>{stop();phase=(phase+1)%4;render()});play.addEventListener('click',()=>{if(cycle){stop();return}if(matchMedia('(prefers-reduced-motion: reduce)').matches){phase=(phase+1)%4;render();return}play.textContent='Pausar';cycle=setInterval(()=>{phase=(phase+1)%4;render()},2500)});
+})();

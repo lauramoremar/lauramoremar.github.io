@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Laura Moreno Martínez - El papel de las EDPs en problemas de ingeniería civil</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-67M1JQ9KKG"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-67M1JQ9KKG', { 'anonymize_ip': true});
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="presentacion.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Laura Moreno Martínez</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html" rel="" target="">
+ <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html" rel="" target="">
+ <span class="menu-text">Curriculum Vitae</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="button" data-bs-toggle="dropdown" aria-expanded="false" rel="" target="">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../research.html" rel="" target="">
+ <span class="dropdown-text">Research Areas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects.html" rel="" target="">
+ <span class="dropdown-text">Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../collaborations.html" rel="" target="">
+ <span class="dropdown-text">Collaborations</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../publications.html" rel="" target="">
+ <span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../presentations.html" rel="" target="">
+ <span class="menu-text">Presentations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../teaching.html" rel="" target="">
+ <span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../blog.html" rel="" target="">
+ <span class="menu-text">News</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#por-qué-necesitamos-simular-la-realidad" id="toc-por-qué-necesitamos-simular-la-realidad" class="nav-link active" data-scroll-target="#por-qué-necesitamos-simular-la-realidad">1. ¿Por qué necesitamos simular LA REALIDAD?</a></li>
+  <li><a href="#del-fenómeno-físico-al-modelo-matemático" id="toc-del-fenómeno-físico-al-modelo-matemático" class="nav-link" data-scroll-target="#del-fenómeno-físico-al-modelo-matemático">2. Del fenómeno físico al modelo matemático</a>
+  <ul class="collapse">
+  <li><a href="#la-hipótesis-del-medio-continuo" id="toc-la-hipótesis-del-medio-continuo" class="nav-link" data-scroll-target="#la-hipótesis-del-medio-continuo">La hipótesis del medio continuo</a></li>
+  <li><a href="#las-leyes-que-gobiernan-el-movimiento" id="toc-las-leyes-que-gobiernan-el-movimiento" class="nav-link" data-scroll-target="#las-leyes-que-gobiernan-el-movimiento">Las leyes que gobiernan el movimiento</a></li>
+  <li><a href="#qué-más-necesitamos-para-definir-el-problema" id="toc-qué-más-necesitamos-para-definir-el-problema" class="nav-link" data-scroll-target="#qué-más-necesitamos-para-definir-el-problema">¿Qué más necesitamos para definir el problema?</a></li>
+  </ul></li>
+  <li><a href="#siguiente-reto-encontrar-la-solución-al-modelo." id="toc-siguiente-reto-encontrar-la-solución-al-modelo." class="nav-link" data-scroll-target="#siguiente-reto-encontrar-la-solución-al-modelo.">3. Siguiente reto: encontrar la solución al modelo.</a>
+  <ul class="collapse">
+  <li><a href="#por-ejemplo" id="toc-por-ejemplo" class="nav-link" data-scroll-target="#por-ejemplo">POR EJEMPLO:</a></li>
+  </ul></li>
+  <li><a href="#el-método-de-los-elementos-finitos-aproximar-lo-continuo" id="toc-el-método-de-los-elementos-finitos-aproximar-lo-continuo" class="nav-link" data-scroll-target="#el-método-de-los-elementos-finitos-aproximar-lo-continuo">4. El método de los elementos finitos: aproximar lo continuo</a></li>
+  <li><a href="#qué-ocurre-cuando-el-material-experimenta-grandes-deformaciones" id="toc-qué-ocurre-cuando-el-material-experimenta-grandes-deformaciones" class="nav-link" data-scroll-target="#qué-ocurre-cuando-el-material-experimenta-grandes-deformaciones">5. ¿Qué ocurre cuando el material experimenta grandes deformaciones?</a>
+  <ul class="collapse">
+  <li><a href="#el-método-de-los-puntos-materiales-mpm" id="toc-el-método-de-los-puntos-materiales-mpm" class="nav-link" data-scroll-target="#el-método-de-los-puntos-materiales-mpm">5.1. El método de los puntos materiales (MPM)</a></li>
+  </ul></li>
+  <li><a href="#proyectos-y-simulaciones-reales" id="toc-proyectos-y-simulaciones-reales" class="nav-link" data-scroll-target="#proyectos-y-simulaciones-reales">6. Proyectos y simulaciones reales</a>
+  <ul class="collapse">
+  <li><a href="#un-flujo-que-impacta-contra-bloques" id="toc-un-flujo-que-impacta-contra-bloques" class="nav-link" data-scroll-target="#un-flujo-que-impacta-contra-bloques">1. Un flujo que impacta contra bloques</a></li>
+  <li><a href="#una-masa-granular-contra-una-red-de-protección" id="toc-una-masa-granular-contra-una-red-de-protección" class="nav-link" data-scroll-target="#una-masa-granular-contra-una-red-de-protección">2. Una masa granular contra una red de protección</a></li>
+  <li><a href="#una-ola-generada-por-un-deslizamiento-lituya-bay" id="toc-una-ola-generada-por-un-deslizamiento-lituya-bay" class="nav-link" data-scroll-target="#una-ola-generada-por-un-deslizamiento-lituya-bay">3. Una ola generada por un deslizamiento: Lituya Bay</a></li>
+  <li><a href="#capannone-impacto-de-una-ola-sobre-un-edificio" id="toc-capannone-impacto-de-una-ola-sobre-un-edificio" class="nav-link" data-scroll-target="#capannone-impacto-de-una-ola-sobre-un-edificio">4. Capannone: impacto de una ola sobre un edificio</a></li>
+  <li><a href="#mpm-también-en-el-cine-la-nieve-de-frozen" id="toc-mpm-también-en-el-cine-la-nieve-de-frozen" class="nav-link" data-scroll-target="#mpm-también-en-el-cine-la-nieve-de-frozen">5. MPM también en el cine: la nieve de <em>Frozen</em></a></li>
+  <li><a href="#simulación-de-la-catástrofe-de-nepal" id="toc-simulación-de-la-catástrofe-de-nepal" class="nav-link" data-scroll-target="#simulación-de-la-catástrofe-de-nepal">6. Simulación de la catástrofe de Nepal</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">El papel de las EDPs en problemas de ingeniería civil</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<section id="por-qué-necesitamos-simular-la-realidad" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-necesitamos-simular-la-realidad">1. ¿Por qué necesitamos simular LA REALIDAD?</h2>
+<p>La ingeniería civil se enfrenta a preguntas que tienen consecuencias muy reales para las personas, las infraestructuras y el territorio:</p>
+<ul>
+<li>¿Cómo podemos saber si una presa resistirá determinadas solicitaciones?</li>
+<li>¿Cómo podemos predecir el comportamiento de una estructura durante un terremoto?</li>
+<li>¿Hasta dónde puede llegar un deslizamiento de terreno?</li>
+<li>¿Cómo se comportará un material sometido a grandes deformaciones?</li>
+<li>¿Cómo podemos diseñar estructuras más eficientes y seguras?</li>
+</ul>
+<div class="real-world-gallery">
+<figure class="figure">
+<img src="media/inundacion-puente.jpg" alt="Puente dañado por una inundación en un valle urbano" class="figure-img">
+<figcaption class="figure-caption">
+Un puente dañado tras una inundación. Imagen incluida en la presentación de divulgación; allí se cita <em>The Straits Times</em>.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="media/deslizamiento.jpg" alt="Ladera con numerosos deslizamientos sobre una zona rural" class="figure-img">
+<figcaption class="figure-caption">
+Deslizamientos de terreno tras un terremoto. Imagen incluida en la presentación de divulgación; allí se cita <em>The Guardian</em>.
+</figcaption>
+</figure>
+</div>
+<p>La <strong>experimentación física</strong> es fundamental para observar, medir y comprender estos fenómenos. Sin embargo, no siempre es posible reproducirlos a escala real: algunos ensayos son costosos o requieren mucho tiempo, mientras que otros implican condiciones difíciles o incluso imposibles de recrear.</p>
+<p>Para estudiar un fenómeno físico contamos con tres herramientas complementarias:</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Experimentación</th>
+<th style="text-align: left;">Modelización matemática</th>
+<th style="text-align: left;">Simulación numérica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Observar y medir</td>
+<td style="text-align: left;">Describir mediante ecuaciones</td>
+<td style="text-align: left;">Resolver y explorar escenarios</td>
+</tr>
+</tbody>
+</table>
+<p>La experimentación aporta observaciones y datos; los modelos ayudan a describir el fenómeno, y la simulación permite explorar escenarios. Juntas nos ofrecen una visión más completa que cualquiera de ellas por separado.</p>
+<blockquote class="blockquote">
+<p>¿Cómo podemos trasladar un fenómeno del mundo real al lenguaje de las matemáticas?</p>
+</blockquote>
+</section>
+<section id="del-fenómeno-físico-al-modelo-matemático" class="level2">
+<h2 class="anchored" data-anchor-id="del-fenómeno-físico-al-modelo-matemático">2. Del fenómeno físico al modelo matemático</h2>
+<p>Para estudiar cómo se mueve o se deforma un material, necesitamos describirlo matemáticamente. Una herramienta para hacerlo es la <strong>mecánica de medios continuos</strong>.</p>
+<section id="la-hipótesis-del-medio-continuo" class="level3">
+<h3 class="anchored" data-anchor-id="la-hipótesis-del-medio-continuo">La hipótesis del medio continuo</h3>
+<p>Aunque los materiales están formados por partículas a escala microscópica, a la escala de muchas obras de ingeniería podemos representar su comportamiento mediante <strong>campos continuos</strong>. Es decir, asignamos una magnitud a cada punto del material y a cada instante.</p>
+<p>Por ejemplo, la densidad <span class="math inline">\rho</span>, la velocidad <span class="math inline">\mathbf v</span> y el tensor de tensiones <span class="math inline">\boldsymbol{\sigma}</span> pueden variar en el espacio y en el tiempo:</p>
+<p><span class="math display">\rho=\rho(\mathbf x,t), \qquad \mathbf v=\mathbf v(\mathbf x,t), \qquad \boldsymbol{\sigma}=\boldsymbol{\sigma}(\mathbf x,t).</span></p>
+<p>Aquí <span class="math inline">\mathbf x</span> representa la posición y <span class="math inline">t</span> el tiempo. Esta descripción es una aproximación útil cuando la escala de interés es suficientemente grande respecto a la estructura microscópica del material.</p>
+</section>
+<section id="las-leyes-que-gobiernan-el-movimiento" class="level3">
+<h3 class="anchored" data-anchor-id="las-leyes-que-gobiernan-el-movimiento">Las leyes que gobiernan el movimiento</h3>
+<p>Las leyes físicas nos permiten relacionar estos campos. Dos de las más importantes en mecánica de medios continuos son la <strong>conservación de la masa</strong> y la <strong>conservación de la cantidad de movimiento</strong>:</p>
+<p><span class="math display">\frac{D\rho}{Dt}+\rho\nabla\cdot\mathbf v=0 \qquad\text{(conservación de la masa)}</span></p>
+<p><span class="math display">\boxed{\rho\frac{D\mathbf v}{Dt}=\nabla\cdot\boldsymbol{\sigma}+\rho\mathbf b} \qquad\text{(cantidad de movimiento)}</span></p>
+<p>La primera expresa que la masa se conserva. La segunda es la <strong>segunda ley de Newton</strong>, <span class="math inline">\mathbf F=m\mathbf a</span>, aplicada a un medio continuo: relaciona la aceleración con las fuerzas internas y externas. En ella:</p>
+<ul>
+<li><span class="math inline">\rho</span> es la <strong>densidad</strong> y <span class="math inline">\mathbf v</span> es el campo de <strong>velocidades</strong>.</li>
+<li><span class="math inline">D\mathbf v/Dt</span> es la <strong>aceleración</strong> de una porción de material; la derivada <span class="math inline">D/Dt</span> sigue su movimiento.</li>
+<li><span class="math inline">\boldsymbol{\sigma}</span> es el <strong>tensor de tensiones</strong>, que describe las fuerzas internas.</li>
+<li><span class="math inline">\mathbf b</span> representa las <strong>fuerzas exteriores por unidad de masa</strong>, como la gravedad.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/solido-continuo.svg" class="continuum-diagram img-fluid figure-img"></p>
+<figcaption class="figure-caption">Esquema de un sólido deformable: una carga vertical produce desplazamientos y tensiones internas. La línea discontinua indica la forma inicial.</figcaption>
+</figure>
+</div>
+<p>Estas relaciones son <strong>ecuaciones en derivadas parciales (EDP)</strong>: contienen derivadas que describen cómo cambian los campos en el espacio y, en general, en el tiempo. No son leyes físicas nuevas: expresan principios conocidos para variables que dependen de la posición y del tiempo.</p>
+</section>
+<section id="qué-más-necesitamos-para-definir-el-problema" class="level3">
+<h3 class="anchored" data-anchor-id="qué-más-necesitamos-para-definir-el-problema">¿Qué más necesitamos para definir el problema?</h3>
+<p>Además de las ecuaciones de conservación, debemos especificar:</p>
+<ol type="1">
+<li>La <strong>geometría y el dominio</strong>: la región que queremos estudiar.</li>
+<li>Las <strong>propiedades y la ley constitutiva</strong>: cómo responde el material, por ejemplo si es elástico, viscoelástico o granular.</li>
+<li>Las <strong>condiciones iniciales</strong>: el estado del sistema en el instante de partida.</li>
+<li>Las <strong>condiciones de contorno</strong>: qué ocurre en los bordes, por ejemplo dónde está apoyado o qué cargas se aplican.</li>
+</ol>
+<p>Pensemos en una viga elástica, representada de forma simplificada por un rectángulo. Nuestro <strong>dominio</strong> <span class="math inline">\Omega</span> es la región ocupada por la viga; su <strong>contorno</strong> es su borde. Imaginemos que está inicialmente sin deformar y en reposo, y que a partir de <span class="math inline">t=0</span> aplicamos una carga vertical hacia abajo en su extremo derecho.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/dominio-contorno.svg" class="continuum-diagram img-fluid figure-img"></p>
+<figcaption class="figure-caption">Ejemplo esquemático de viga: dominio rectangular, extremo izquierdo fijo, carga vertical aplicada hacia abajo en el extremo derecho y superficies restantes libres. La viga parte sin deformar y en reposo.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Condición inicial:</strong> en <span class="math inline">t=0</span>, la viga no está deformada y su velocidad es cero.</li>
+<li><strong>Condiciones de contorno:</strong> el extremo izquierdo permanece fijo; en el derecho se aplica la carga vertical indicada y las superficies restantes están libres de cargas aplicadas.</li>
+<li><strong>Material:</strong> una ley constitutiva elástica relaciona las tensiones con la deformación. Sus propiedades influyen en la respuesta.</li>
+</ul>
+<p>Con estos ingredientes, junto con las ecuaciones de conservación, construimos un modelo matemático para estudiar cómo responde la viga. El esquema es una simplificación: en un problema real elegiríamos las hipótesis y condiciones adecuadas a la situación.</p>
+</section>
+</section>
+<section id="siguiente-reto-encontrar-la-solución-al-modelo." class="level2">
+<h2 class="anchored" data-anchor-id="siguiente-reto-encontrar-la-solución-al-modelo.">3. Siguiente reto: encontrar la solución al modelo.</h2>
+<p>Ya tenemos los ingredientes para construir un modelo matemático. Pero <strong>formular las ecuaciones no significa que sepamos encontrar su solución</strong>: necesitamos hallar las funciones que cumplen a la vez las ecuaciones, la ley del material y todas las condiciones del problema.</p>
+<p>Las hipótesis que escogemos pueden cambiar mucho la dificultad. Comparemos dos situaciones representativas:</p>
+<div class="problem-comparison">
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Problema idealizado</th>
+<th style="text-align: left;">Problema de ingeniería más complejo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Geometría sencilla</td>
+<td style="text-align: left;">Geometría compleja</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Material homogéneo</td>
+<td style="text-align: left;">Diferentes materiales</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comportamiento lineal</td>
+<td style="text-align: left;">Posibles comportamientos no lineales</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Condiciones de contorno sencillas</td>
+<td style="text-align: left;">Cargas y contactos complejos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">En algunos casos, solución analítica</td>
+<td style="text-align: left;">Frecuentemente, aproximación numérica</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="por-ejemplo" class="level3">
+<h3 class="anchored" data-anchor-id="por-ejemplo">POR EJEMPLO:</h3>
+<p><strong>1. Un problema idealizado de calor (visto en clase).</strong> Pensemos en una barra homogénea en la que estudiamos cómo varía la temperatura <span class="math inline">u(x,t)</span> a lo largo del tiempo. Un modelo sencillo es la ecuación del calor unidimensional:</p>
+<p><span class="math display">u_t=a^2u_{xx}.</span></p>
+<p>Con determinadas condiciones iniciales y de contorno, podemos obtener una <strong>solución analítica</strong>: una expresión matemática que describe la temperatura y nos ayuda a entender cómo evoluciona.</p>
+<p><strong>2. Un problema de grandes deformaciones.</strong> Ahora imaginemos un deslizamiento de terreno que interactúa con una estructura. El terreno cambia de forma, los materiales pueden comportarse de forma compleja y las zonas de contacto pueden evolucionar. Incluso si conocemos las leyes físicas, encontrar una expresión analítica que satisfaga todas las ecuaciones y condiciones puede resultar extremadamente difícil o no ser posible.</p>
+<figure class="landslide-example figure">
+<img src="https://www.unicef.org/vietnam/sites/unicef.org.vietnam/files/styles/media_large_image/public/UNI642900.webp?itok=IW1-dkcW" alt="Imagen de deslizamiento de terreno facilitada por UNICEF" class="figure-img">
+<figcaption class="figure-caption">
+Fuente: <a href="https://www.unicef.org/vietnam/flash-flood-landslide-safety-information">UNICEF Vietnam</a>.
+</figcaption>
+</figure>
+<p><strong>Las leyes físicas pueden ser conocidas, pero encontrar las funciones que satisfacen todas las ecuaciones y condiciones del problema puede resultar extremadamente complicado.</strong></p>
+<blockquote class="blockquote">
+<p>Si no podemos obtener una expresión analítica de la solución, ¿podemos construir una aproximación utilizando un ordenador?</p>
+</blockquote>
+<p>Aquí entran en juego los <strong>MÉTODOS NUMÉRICOS</strong>: permiten calcular soluciones aproximadas y estudiar problemas en los que una solución analítica resulta difícil de obtener o no está disponible. Las aproximaciones deben comprobarse e interpretarse con cuidado.</p>
+<p>Las dos perspectivas se complementan. Las soluciones analíticas nos ayudan a comprender las ecuaciones y pueden servir de referencia; <strong>las numéricas amplían los problemas que podemos estudiar</strong>. La elección depende del problema y del objetivo.</p>
+</section>
+</section>
+<section id="el-método-de-los-elementos-finitos-aproximar-lo-continuo" class="level2">
+<h2 class="anchored" data-anchor-id="el-método-de-los-elementos-finitos-aproximar-lo-continuo">4. El método de los elementos finitos: aproximar lo continuo</h2>
+<p>El <strong>método de los elementos finitos (FEM)</strong> es una forma de construir soluciones aproximadas para problemas definidos en un medio continuo. La idea es convertir un problema con infinitos valores posibles de una función en otro con un número finito de incógnitas.</p>
+<p>Partimos de un dominio continuo <span class="math inline">\Omega\subset\mathbb R^d</span>, donde <span class="math inline">d</span> es el número de dimensiones. Lo representamos mediante una malla formada por pequeños elementos:</p>
+<p><span class="math display">\Omega_h=\bigcup_{e=1}^{N_e}\Omega_e.</span></p>
+<p>Aquí <span class="math inline">\Omega_e</span> representa un elemento y <span class="math inline">N_e</span> el número total de elementos. Según la geometría y los elementos elegidos, <span class="math inline">\Omega_h</span> puede ser una aproximación del dominio original. Los elementos comparten nodos y, juntos, describen el dominio sobre el que construiremos la solución aproximada.</p>
+<p>El siguiente esquema muestra una malla de elementos triangulares sobre una geometría sencilla.</p>
+<div class="learning-widget">
+<svg viewbox="0 0 640 230" role="img" aria-label="Dominio rectangular con diez divisiones horizontales y cuatro verticales, dividido en elementos triangulares">
+<rect x="70" y="35" width="500" height="160" rx="3" fill="#d5e9ec" stroke="#237187" stroke-width="3"></rect>
+<g stroke="#237187" stroke-width="1.5" fill="none">
+<path d="M120 35V195 M170 35V195 M220 35V195 M270 35V195 M320 35V195 M370 35V195 M420 35V195 M470 35V195 M520 35V195 M70 75H570 M70 115H570 M70 155H570"></path>
+<path d="M70 35l50 40 M120 35l50 40 M170 35l50 40 M220 35l50 40 M270 35l50 40 M320 35l50 40 M370 35l50 40 M420 35l50 40 M470 35l50 40 M520 35l50 40 M70 75l50 40 M120 75l50 40 M170 75l50 40 M220 75l50 40 M270 75l50 40 M320 75l50 40 M370 75l50 40 M420 75l50 40 M470 75l50 40 M520 75l50 40 M70 115l50 40 M120 115l50 40 M170 115l50 40 M220 115l50 40 M270 115l50 40 M320 115l50 40 M370 115l50 40 M420 115l50 40 M470 115l50 40 M520 115l50 40 M70 155l50 40 M120 155l50 40 M170 155l50 40 M220 155l50 40 M270 155l50 40 M320 155l50 40 M370 155l50 40 M420 155l50 40 M470 155l50 40 M520 155l50 40"></path>
+</g>
+</svg>
+</div>
+<p>La imagen siguiente acompaña la idea con una viga tridimensional: la malla representa la geometría y los colores muestran un resultado de la simulación. Imagen de referencia facilitada por la autora; fuente: Autodesk.</p>
+<figure class="engineering-figure figure"><img src="https://help.autodesk.com/sfdcarticles/img/0EMKf000006Kgbg" alt="Ejemplo de viga tridimensional con malla de elementos finitos y resultado de simulación" loading="lazy" class="figure-img"><figcaption class="figure-caption">Ejemplo de malla y resultado en una viga 3D. Los elementos aquí son cuadriláteros. Fuente: <a href="https://help.autodesk.com/sfdcarticles/img/0EMKf000006Kgbg">Autodesk</a>.</figcaption></figure>
+<p>En lugar de buscar directamente la función exacta <span class="math inline">u</span>, construimos una aproximación <span class="math inline">u_h</span> combinando funciones más sencillas, llamadas <strong>funciones de forma</strong>:</p>
+<p><span class="math display">\boxed{u_h(\mathbf x)=\sum_{i=1}^{N}U_i\varphi_i(\mathbf x).}</span></p>
+<p>Las funciones <span class="math inline">\varphi_i</span> describen cómo contribuye cada coeficiente <span class="math inline">U_i</span> a la aproximación. En el ejemplo de elementos lineales de abajo, las funciones de forma tienen forma de «sombrero»: cada una vale uno en su nodo y cero en los demás. Los coeficientes <span class="math inline">U_i</span> son los valores nodales, es decir, los <strong>grados de libertad</strong> de este ejemplo. En otros problemas los grados de libertad pueden representar, por ejemplo, componentes del desplazamiento.</p>
+<p>La malla y las funciones de forma son solo una parte del proceso. Mediante una <strong>formulación matemática adecuada</strong>, la discretización y el ensamblaje de las contribuciones de los elementos, obtenemos un sistema algebraico. Por ejemplo, para un problema de elasticidad lineal estática:</p>
+<p><span class="math display">\boxed{\mathbf K\mathbf U=\mathbf F.}</span></p>
+<p><span class="math inline">\mathbf K</span> es la matriz del sistema, <span class="math inline">\mathbf U</span> reúne los grados de libertad y <span class="math inline">\mathbf F</span> representa las cargas. En un problema dinámico semidiscretizado puede aparecer, por ejemplo:</p>
+<p><span class="math display">\mathbf M\ddot{\mathbf U}+\mathbf F_{\mathrm{int}}(\mathbf U)=\mathbf F_{\mathrm{ext}}.</span></p>
+<p>Aquí <span class="math inline">\mathbf M</span> es la matriz de masa, <span class="math inline">\ddot{\mathbf U}</span> representa las aceleraciones nodales y los términos restantes recogen fuerzas internas y externas. La dependencia temporal sigue presente: todavía hay que resolver la evolución en el tiempo.</p>
+<div class="process-strip">
+<p><strong>Continuo</strong> → <strong>Discretización</strong> → <strong>Sistema de ecuaciones</strong> → <strong>Solución aproximada</strong></p>
+</div>
+</section>
+<section id="qué-ocurre-cuando-el-material-experimenta-grandes-deformaciones" class="level2">
+<h2 class="anchored" data-anchor-id="qué-ocurre-cuando-el-material-experimenta-grandes-deformaciones">5. ¿Qué ocurre cuando el material experimenta grandes deformaciones?</h2>
+<p>En una formulación lagrangiana convencional de FEM, la malla acompaña al movimiento del material. Es una estrategia muy útil, pero si el material se deforma mucho, algunos elementos pueden llegar a distorsionarse y dificultar el cálculo. El remallado puede ayudar, aunque conlleva transferir la información a una nueva malla.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Configuración inicial</th>
+<th style="text-align: left;">Deformación moderada</th>
+<th style="text-align: left;">Gran deformación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Malla regular</td>
+<td style="text-align: left;">Elementos deformados</td>
+<td style="text-align: left;">Elementos muy distorsionados</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/research-mpm/FEM distorted meshes.png" class="engineering-image img-fluid figure-img"></p>
+<figcaption class="figure-caption">Ejemplo de malla de elementos finitos muy distorsionada durante un problema con grandes deformaciones.</figcaption>
+</figure>
+</div>
+<section id="el-método-de-los-puntos-materiales-mpm" class="level3">
+<h3 class="anchored" data-anchor-id="el-método-de-los-puntos-materiales-mpm">5.1. El método de los puntos materiales (MPM)</h3>
+<p>El <strong>método de los puntos materiales</strong> ofrece una estrategia alternativa especialmente interesante para ciertos problemas con grandes deformaciones:</p>
+<ul>
+<li>Los <strong>puntos materiales</strong> representan el continuo y transportan información, como masa, movimiento y estado del material.</li>
+<li>Una <strong>malla de fondo</strong> proporciona el soporte para resolver las ecuaciones del movimiento.</li>
+<li>En cada paso se transfiere información entre puntos materiales y nodos de la malla.</li>
+<li>En el MPM convencional, la malla de fondo puede restablecerse al final del paso, mientras los puntos conservan su información y su nueva posición.</li>
+</ul>
+<div class="process-strip">
+<p><strong>Puntos materiales</strong> → transferencia → <strong>Malla</strong> → cálculo y actualización → <strong>Puntos materiales</strong> → restablecimiento de la malla</p>
+</div>
+<p><strong>Seguimos resolviendo las ecuaciones del medio continuo</strong>, pero utilizamos otra estrategia de discretización. MPM no sustituye universalmente a FEM: la elección depende del fenómeno, de los materiales y del objetivo de la simulación.</p>
+<p>Este vídeo se muestra una masa granular desplazándose sobre un perfil de terreno real. Los puntos representan el material; la malla de fondo sirve de soporte para el cálculo.</p>
+<figure class="engineering-figure figure"><video controls="" muted="" loop="" playsinline="" preload="metadata" aria-label="Simulación bidimensional de una masa granular sobre terreno real"><source src="../valfredda2D.mp4" type="video/mp4"></video><figcaption class="figure-caption">Simulación bidimensional de flujo granular sobre terreno real mediante MPM.</figcaption></figure>
+<p><a href="../research_mpm.html">Más información sobre mi investigación con MPM</a>.</p>
+</section>
+</section>
+<section id="proyectos-y-simulaciones-reales" class="level2">
+<h2 class="anchored" data-anchor-id="proyectos-y-simulaciones-reales">6. Proyectos y simulaciones reales</h2>
+<p>Las ecuaciones y los métodos que hemos visto cobran vida cuando los aplicamos a problemas concretos. Los siguientes ejemplos muestran cómo la simulación puede ayudarnos a estudiar el movimiento de materiales, su interacción con estructuras y fenómenos difíciles de reproducir a escala real.</p>
+<section id="un-flujo-que-impacta-contra-bloques" class="level3">
+<h3 class="anchored" data-anchor-id="un-flujo-que-impacta-contra-bloques">1. Un flujo que impacta contra bloques</h3>
+<p>¿Qué ocurre cuando una masa en movimiento encuentra obstáculos a su paso? En este ejemplo, un <strong>flujo granular impacta contra bloques de madera</strong>. La simulación permite observar la interacción entre el material y los bloques y explorar la respuesta del conjunto.</p>
+<figure class="engineering-figure figure"><video controls="" muted="" loop="" playsinline="" preload="metadata" aria-label="Simulación de un flujo granular que impacta contra bloques de madera"><source src="media/flujo-bloques.mp4" type="video/mp4"></video><figcaption class="figure-caption">Flujo granular contra bloques de madera.  Singer, Sautter, Larese y colaboradores (2022).</figcaption></figure>
+</section>
+<section id="una-masa-granular-contra-una-red-de-protección" class="level3">
+<h3 class="anchored" data-anchor-id="una-masa-granular-contra-una-red-de-protección">2. Una masa granular contra una red de protección</h3>
+<p>Las redes de protección pueden ayudar a contener masas de material en movimiento. Para estudiar esa interacción, necesitamos representar tanto el flujo como la respuesta de la estructura flexible. En esta línea de trabajo hemos colaborado con <a href="https://www.geobrugg.com/es/index_es.html"><strong>Geobrugg</strong></a>, empresa especializada en redes y sistemas de protección.</p>
+<a class="geobrugg-logo" href="https://www.geobrugg.com/es/index_es.html" aria-label="Visitar la web de Geobrugg"><img src="https://api.environdec.com/api/v1/Companies/f2562091-ae42-42d9-c290-08da51d8a3c9/logotype" alt="Logotipo de Geobrugg" loading="lazy"></a>
+<figure class="engineering-figure figure"><video controls="" muted="" loop="" playsinline="" preload="metadata" aria-label="Simulación de una masa granular que impacta contra una estructura flexible"><source src="media/flujo-red.mp4" type="video/mp4"></video><figcaption class="figure-caption">Ejemplo de flujo granular tridimensional que impacta contra una membrana flexible, incluido en la presentación de divulgación.</figcaption></figure>
+<p>En el ejemplo se combinan MPM para el material granular y FEM para la membrana: dos métodos pueden trabajar juntos cuando un problema incluye componentes con comportamientos diferentes.</p>
+</section>
+<section id="una-ola-generada-por-un-deslizamiento-lituya-bay" class="level3">
+<h3 class="anchored" data-anchor-id="una-ola-generada-por-un-deslizamiento-lituya-bay">3. Una ola generada por un deslizamiento: Lituya Bay</h3>
+<p>En 1958, un gran deslizamiento en <strong>Lituya Bay, Alaska</strong>, generó una ola extraordinaria. En su trabajo de fin de grado en Física, Lucas Peydró Ferrando estudió este tipo de fenómeno mediante un modelo bidimensional con MPM.</p>
+<p>El esquema resume la geometría del deslizamiento y la ola; la animación muestra el modelo numérico. Este es un buen ejemplo de cómo estudiar conjuntamente el movimiento del terreno y el del agua.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../news/2026-07-27-lituya-bay-tfg/Esquema_Lituya.PNG" class="engineering-image img-fluid figure-img"></p>
+<figcaption class="figure-caption">Esquema del deslizamiento y la ola generada en Lituya Bay, a partir de Fritz y colaboradores (2009).</figcaption>
+</figure>
+</div>
+<p><em>Esquema: <a href="https://doi.org/10.1007/s00024-008-0435-4">Fritz y colaboradores (2009)</a>.</em></p>
+<figure class="engineering-figure figure"><video controls="" muted="" loop="" playsinline="" preload="metadata" aria-label="Simulación numérica del deslizamiento y la ola en Lituya Bay realizada en el TFG de Lucas Peydró Ferrando"><source src="../news/2026-07-27-lituya-bay-tfg/Animacion.mp4" type="video/mp4"></video><figcaption class="figure-caption">Simulación de Lituya Bay del TFG de Lucas Peydró Ferrando.</figcaption></figure>
+<p><a href="https://rua.ua.es/entities/publication/4e988e36-a8d7-469e-a3f6-223cb0eae9dc">Consultar el trabajo completo</a>.</p>
+</section>
+<section id="capannone-impacto-de-una-ola-sobre-un-edificio" class="level3">
+<h3 class="anchored" data-anchor-id="capannone-impacto-de-una-ola-sobre-un-edificio">4. Capannone: impacto de una ola sobre un edificio</h3>
+<p>En el proyecto <strong>Capannone</strong>, en el que colaboro con el grupo de Italia, Antonia Larese, empresas y el Gobierno italiano, estudiamos la acción de tsunamis sobre estructuras. El siguiente esquema muestra la configuración del caso en el que la ola impacta sobre el <strong>lado largo</strong> del edificio. La simulación permite explorar la interacción del agua con la estructura y las fuerzas que puede experimentar.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/capannone-esquema.png" class="engineering-image img-fluid figure-img"></p>
+<figcaption class="figure-caption">Esquema del caso Capannone con impacto de la ola sobre el lado largo del edificio.</figcaption>
+</figure>
+</div>
+<p><em>Configuración del problema: impacto sobre el lado largo. Material del proyecto Capannone, Università di Padova.</em></p>
+<figure class="engineering-figure figure"><video controls="" muted="" loop="" playsinline="" preload="metadata" aria-label="Simulación del impacto de una ola sobre el lado largo del edificio en el proyecto Capannone"><source src="media/capannone-lado-largo.mp4" type="video/mp4"></video><figcaption class="figure-caption">Simulación del impacto sobre el lado largo del edificio.</figcaption></figure>
+</section>
+<section id="mpm-también-en-el-cine-la-nieve-de-frozen" class="level3">
+<h3 class="anchored" data-anchor-id="mpm-también-en-el-cine-la-nieve-de-frozen">5. MPM también en el cine: la nieve de <em>Frozen</em></h3>
+<p>Las grandes deformaciones no aparecen únicamente en ingeniería. También son importantes cuando queremos representar nieve en movimiento. Walt Disney Animation Studios utilizó MPM para simular la nieve de <em>Frozen</em>: la misma familia de herramientas permite abordar contextos y materiales muy distintos.</p>
+<div class="example-embed"><iframe src="https://www.youtube-nocookie.com/embed/O0kyDKu8K-k" title="A Material Point Method for Snow Simulation, Disney Animation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+<p><a href="https://www.youtube.com/watch?v=O0kyDKu8K-k">Ver el vídeo en YouTube</a> · <a href="https://www.disneyanimation.com/publications/a-material-point-method-for-snow-simulation/">Publicación técnica de Disney Animation</a>.</p>
+</section>
+<section id="simulación-de-la-catástrofe-de-nepal" class="level3">
+<h3 class="anchored" data-anchor-id="simulación-de-la-catástrofe-de-nepal">6. Simulación de la catástrofe de Nepal</h3>
+<p>Este vídeo, realizado por <strong>otro grupo</strong>, ofrece otro ejemplo interesante para pensar en la simulación de fenómenos naturales y sus aplicaciones. Se comparte aquí como material externo; no forma parte de los proyectos anteriores.</p>
+<div class="instagram-example"><iframe src="https://www.instagram.com/reel/Dc-YyUmNS_h/embed/" title="Vídeo externo sobre Nepal compartido en Instagram" loading="lazy" allowfullscreen=""></iframe></div>
+<p><a href="https://www.instagram.com/reel/Dc-YyUmNS_h/">Ver el vídeo original en Instagram</a>.</p>
+<nav class="news-navigation" aria-label="Navegación de Outreach">
+  <a class="news-navigation-all" href="../outreach.html">Todos los artículos</a>
+  <a class="news-navigation-next" href="fourier-fem.html">
+    <span class="news-navigation-label">Recurso complementario <span aria-hidden="true">→</span></span>
+    <span class="news-navigation-title">Fourier y elementos finitos: una idea compartida</span>
+  </a>
+</nav>
+<script src="fem-mpm.js" defer=""></script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+</body></html>

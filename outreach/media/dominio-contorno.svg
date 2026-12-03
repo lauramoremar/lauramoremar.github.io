@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="title desc">
+<title id="title">Ejemplo de dominio, apoyo y carga de una viga</title><desc id="desc">Una viga rectangular fija en el extremo izquierdo y sometida a una carga vertical hacia abajo en el extremo derecho. El resto del contorno está libre. En el instante inicial la viga está en reposo.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd6339"/></marker></defs>
+<rect width="760" height="370" rx="18" fill="#f2f7f8"/>
+<rect x="160" y="140" width="390" height="92" fill="#cfe6e9" stroke="#237187" stroke-width="4"/>
+<path d="M146 123V250 M146 130l-16 16m16 8l-16 16m16 8l-16 16m16 8l-16 16m16 8l-16 16" stroke="#536e74" stroke-width="4"/>
+<text x="268" y="177" font-family="sans-serif" font-size="22" fill="#194e5e">dominio: la viga</text><text x="315" y="208" font-family="sans-serif" font-size="22" fill="#194e5e">Ω</text>
+<path d="M550 185v65" stroke="#bd6339" stroke-width="5" marker-end="url(#arr)"/><text x="570" y="226" font-family="sans-serif" font-size="18" fill="#78452e">carga vertical</text>
+<path d="M98 72L145 121" stroke="#536e74" stroke-width="2"/><text x="24" y="65" font-family="sans-serif" font-size="18" fill="#435c63">extremo fijo</text>
+<path d="M312 90L312 136" stroke="#536e74" stroke-width="2"/><text x="236" y="80" font-family="sans-serif" font-size="18" fill="#435c63">superficie libre</text>
+<text x="160" y="288" font-family="sans-serif" font-size="19" fill="#435c63">Estado inicial: viga sin deformar y en reposo</text>
+<text x="160" y="317" font-family="sans-serif" font-size="17" fill="#64767e">Ejemplo esquemático: la carga se aplica a partir de t = 0.</text>
+</svg>

@@ -1,0 +1,54 @@
+---
+title: "Fourier y elementos finitos: una idea compartida"
+subtitle: "Recurso complementario"
+lang: es
+toc: false
+---
+
+Una función puede representarse combinando otras más sencillas. Fourier utiliza funciones de una base global; los elementos finitos suelen emplear funciones de forma con soporte local:
+
+$$u(x,t)=\sum_{n=1}^{\infty}c_n(t)X_n(x),\qquad u_h(x,t)=\sum_{i=1}^{N}U_i(t)\varphi_i(x).$$
+
+Esta comparación ilustra una **idea de aproximación funcional**; no significa que ambos métodos resuelvan el mismo problema de la misma manera.
+
+## Una misma función, dos aproximaciones
+
+Tomamos $f(x)=x(1-x)$ en $[0,1]$. La curva de Fourier usa una serie de senos; la aproximación por elementos finitos interpola los valores en los nodos de una malla uniforme. Cambia los controles para observar cómo se acercan a la función original.
+
+<div style="display:flex;flex-wrap:wrap;gap:2rem;margin:1.5rem 0">
+<label>Términos de Fourier: <output id="nfout">3</output><br><input id="nf" type="range" min="1" max="20" value="3"></label>
+<label>Elementos de la malla: <output id="neout">4</output><br><input id="ne" type="range" min="1" max="20" value="4"></label>
+</div>
+<canvas id="plot" width="900" height="400" style="width:100%;max-width:900px;border:1px solid #d5e0e5;border-radius:8px" role="img" aria-label="Gráfica de la función original y sus aproximaciones de Fourier y elementos finitos"></canvas>
+
+**Negro:** función original · **Azul:** suma de Fourier · **Naranja:** interpolación lineal a trozos.
+
+
+
+<script>
+(() => {
+ const canvas=document.getElementById('plot'), ctx=canvas.getContext('2d');
+ const nf=document.getElementById('nf'), ne=document.getElementById('ne');
+ const f=x=>x*(1-x), X=x=>55+x*810, Y=y=>350-y*1100;
+ function draw(){
+  const n=+nf.value, m=+ne.value; document.getElementById('nfout').value=n; document.getElementById('neout').value=m;
+  ctx.clearRect(0,0,900,400); ctx.strokeStyle='#d5e0e5'; ctx.lineWidth=2; ctx.beginPath();ctx.moveTo(X(0),Y(.29));ctx.lineTo(X(0),Y(0));ctx.lineTo(X(1),Y(0));ctx.stroke();
+  function line(fn,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();for(let j=0;j<=400;j++){let x=j/400,y=fn(x); if(j===0)ctx.moveTo(X(x),Y(y));else ctx.lineTo(X(x),Y(y));}ctx.stroke();}
+  line(f,'#263238');
+  line(x=>{let s=0;for(let k=1;k<=n;k++){s+=4*(1-(-1)**k)/(Math.PI**3*k**3)*Math.sin(k*Math.PI*x)}return s},'#1676ad');
+  line(x=>{let i=Math.min(Math.floor(x*m),m-1), a=i/m, b=(i+1)/m;return f(a)+(f(b)-f(a))*(x-a)/(b-a)},'#db7a1d');
+  ctx.fillStyle='#37474f';ctx.font='18px sans-serif';ctx.fillText('0',X(0)-8,Y(0)+26);ctx.fillText('1',X(1)-5,Y(0)+26);ctx.fillText('x',X(1)+14,Y(0)+5);
+ }
+ nf.addEventListener('input',draw);ne.addEventListener('input',draw);draw();
+})();
+</script>
+
+```{=html}
+<nav class="news-navigation" aria-label="Navegación de Outreach">
+  <a class="news-navigation-previous" href="edp-ingenieria-civil.html">
+    <span class="news-navigation-label"><span aria-hidden="true">←</span> Volver al artículo</span>
+    <span class="news-navigation-title">El papel de las EDPs en problemas de ingeniería civil</span>
+  </a>
+  <a class="news-navigation-all" href="../outreach.html">Todos los artículos</a>
+</nav>
+```

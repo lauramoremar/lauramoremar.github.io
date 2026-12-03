@@ -1,0 +1,12 @@
+.outreach-list { display: grid; gap: 1.5rem; margin: 2rem 0; }
+.outreach-card { display: grid; grid-template-columns: minmax(200px, 34%) 1fr; overflow: hidden; border: 1px solid #dfe5e7; border-radius: 9px; background: #fff; box-shadow: 0 2px 12px rgba(20, 45, 50, .07); }
+.outreach-card-image { display: block; min-height: 220px; }
+.outreach-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.outreach-card-content { padding: 1.5rem; }
+.outreach-card h2 { border: 0; font-size: 1.35rem; margin: .8rem 0; padding: 0; }
+.outreach-card h2 a { color: #183239; text-decoration: none; }
+.outreach-card h2 a:hover { color: #176e77; text-decoration: underline; }
+.outreach-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+.outreach-tags span { border: 1px solid #b7cfd1; border-radius: 4px; color: #315f65; font-size: .75rem; padding: .15rem .45rem; }
+.outreach-date { color: #64767e; font-size: .85rem; margin-bottom: 0; }
+@media (max-width: 650px) { .outreach-card { grid-template-columns: 1fr; } .outreach-card-image { height: 200px; } }

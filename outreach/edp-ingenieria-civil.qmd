@@ -1,0 +1,308 @@
+---
+title: "El papel de las EDPs en problemas de ingeniería civil"
+lang: es
+format:
+  html:
+    css: presentacion.css
+    toc: true
+    html-math-method: katex
+
+---
+
+## 1. ¿Por qué necesitamos simular LA REALIDAD?
+
+La ingeniería civil se enfrenta a preguntas que tienen consecuencias muy reales para las personas, las infraestructuras y el territorio:
+
+- ¿Cómo podemos saber si una presa resistirá determinadas solicitaciones?
+- ¿Cómo podemos predecir el comportamiento de una estructura durante un terremoto?
+- ¿Hasta dónde puede llegar un deslizamiento de terreno?
+- ¿Cómo se comportará un material sometido a grandes deformaciones?
+- ¿Cómo podemos diseñar estructuras más eficientes y seguras?
+
+<div class="real-world-gallery">
+<figure><img src="media/inundacion-puente.jpg" alt="Puente dañado por una inundación en un valle urbano"><figcaption>Un puente dañado tras una inundación. Imagen incluida en la presentación de divulgación; allí se cita <em>The Straits Times</em>.</figcaption></figure>
+<figure><img src="media/deslizamiento.jpg" alt="Ladera con numerosos deslizamientos sobre una zona rural"><figcaption>Deslizamientos de terreno tras un terremoto. Imagen incluida en la presentación de divulgación; allí se cita <em>The Guardian</em>.</figcaption></figure>
+</div>
+
+La **experimentación física** es fundamental para observar, medir y comprender estos fenómenos. Sin embargo, no siempre es posible reproducirlos a escala real: algunos ensayos son costosos o requieren mucho tiempo, mientras que otros implican condiciones difíciles o incluso imposibles de recrear.
+
+Para estudiar un fenómeno físico contamos con tres herramientas complementarias:
+
+| Experimentación | Modelización matemática | Simulación numérica |
+|:--|:--|:--|
+| Observar y medir | Describir mediante ecuaciones | Resolver y explorar escenarios |
+
+La experimentación aporta observaciones y datos; los modelos ayudan a describir el fenómeno, y la simulación permite explorar escenarios. Juntas nos ofrecen una visión más completa que cualquiera de ellas por separado.
+
+> ¿Cómo podemos trasladar un fenómeno del mundo real al lenguaje de las matemáticas?
+
+## 2. Del fenómeno físico al modelo matemático
+
+Para estudiar cómo se mueve o se deforma un material, necesitamos describirlo matemáticamente. Una herramienta para hacerlo es la **mecánica de medios continuos**.
+
+### La hipótesis del medio continuo
+
+Aunque los materiales están formados por partículas a escala microscópica, a la escala de muchas obras de ingeniería podemos representar su comportamiento mediante **campos continuos**. Es decir, asignamos una magnitud a cada punto del material y a cada instante.
+
+Por ejemplo, la densidad $\rho$, la velocidad $\mathbf v$ y el tensor de tensiones $\boldsymbol{\sigma}$ pueden variar en el espacio y en el tiempo:
+
+$$\rho=\rho(\mathbf x,t), \qquad \mathbf v=\mathbf v(\mathbf x,t), \qquad \boldsymbol{\sigma}=\boldsymbol{\sigma}(\mathbf x,t).$$
+
+Aquí $\mathbf x$ representa la posición y $t$ el tiempo. Esta descripción es una aproximación útil cuando la escala de interés es suficientemente grande respecto a la estructura microscópica del material.
+
+### Las leyes que gobiernan el movimiento
+
+Las leyes físicas nos permiten relacionar estos campos. Dos de las más importantes en mecánica de medios continuos son la **conservación de la masa** y la **conservación de la cantidad de movimiento**:
+
+$$\frac{D\rho}{Dt}+\rho\nabla\cdot\mathbf v=0 \qquad\text{(conservación de la masa)}$$
+
+$$\boxed{\rho\frac{D\mathbf v}{Dt}=\nabla\cdot\boldsymbol{\sigma}+\rho\mathbf b} \qquad\text{(cantidad de movimiento)}$$
+
+La primera expresa que la masa se conserva. La segunda es la **segunda ley de Newton**, $\mathbf F=m\mathbf a$, aplicada a un medio continuo: relaciona la aceleración con las fuerzas internas y externas. En ella:
+
+- $\rho$ es la **densidad** y $\mathbf v$ es el campo de **velocidades**.
+- $D\mathbf v/Dt$ es la **aceleración** de una porción de material; la derivada $D/Dt$ sigue su movimiento.
+- $\boldsymbol{\sigma}$ es el **tensor de tensiones**, que describe las fuerzas internas.
+- $\mathbf b$ representa las **fuerzas exteriores por unidad de masa**, como la gravedad.
+
+![Esquema de un sólido deformable: una carga vertical produce desplazamientos y tensiones internas. La línea discontinua indica la forma inicial.](media/solido-continuo.svg){.continuum-diagram}
+
+Estas relaciones son **ecuaciones en derivadas parciales (EDP)**: contienen derivadas que describen cómo cambian los campos en el espacio y, en general, en el tiempo. No son leyes físicas nuevas: expresan principios conocidos para variables que dependen de la posición y del tiempo.
+
+### ¿Qué más necesitamos para definir el problema?
+
+Además de las ecuaciones de conservación, debemos especificar:
+
+1. La **geometría y el dominio**: la región que queremos estudiar.
+2. Las **propiedades y la ley constitutiva**: cómo responde el material, por ejemplo si es elástico, viscoelástico o granular.
+3. Las **condiciones iniciales**: el estado del sistema en el instante de partida.
+4. Las **condiciones de contorno**: qué ocurre en los bordes, por ejemplo dónde está apoyado o qué cargas se aplican.
+
+Pensemos en una viga elástica, representada de forma simplificada por un rectángulo. Nuestro **dominio** $\Omega$ es la región ocupada por la viga; su **contorno** es su borde. Imaginemos que está inicialmente sin deformar y en reposo, y que a partir de $t=0$ aplicamos una carga vertical hacia abajo en su extremo derecho.
+
+![Ejemplo esquemático de viga: dominio rectangular, extremo izquierdo fijo, carga vertical aplicada hacia abajo en el extremo derecho y superficies restantes libres. La viga parte sin deformar y en reposo.](media/dominio-contorno.svg){.continuum-diagram}
+
+- **Condición inicial:** en $t=0$, la viga no está deformada y su velocidad es cero.
+- **Condiciones de contorno:** el extremo izquierdo permanece fijo; en el derecho se aplica la carga vertical indicada y las superficies restantes están libres de cargas aplicadas.
+- **Material:** una ley constitutiva elástica relaciona las tensiones con la deformación. Sus propiedades influyen en la respuesta.
+
+Con estos ingredientes, junto con las ecuaciones de conservación, construimos un modelo matemático para estudiar cómo responde la viga. El esquema es una simplificación: en un problema real elegiríamos las hipótesis y condiciones adecuadas a la situación.
+
+## 3. Siguiente reto: encontrar la solución al modelo.
+
+Ya tenemos los ingredientes para construir un modelo matemático. Pero **formular las ecuaciones no significa que sepamos encontrar su solución**: necesitamos hallar las funciones que cumplen a la vez las ecuaciones, la ley del material y todas las condiciones del problema.
+
+Las hipótesis que escogemos pueden cambiar mucho la dificultad. Comparemos dos situaciones representativas:
+
+::: {.problem-comparison}
+
+| Problema idealizado | Problema de ingeniería más complejo |
+|:--|:--|
+| Geometría sencilla | Geometría compleja |
+| Material homogéneo | Diferentes materiales |
+| Comportamiento lineal | Posibles comportamientos no lineales |
+| Condiciones de contorno sencillas | Cargas y contactos complejos |
+| En algunos casos, solución analítica | Frecuentemente, aproximación numérica |
+
+:::
+
+### POR EJEMPLO:
+
+**1. Un problema idealizado de calor (visto en clase).** Pensemos en una barra homogénea en la que estudiamos cómo varía la temperatura $u(x,t)$ a lo largo del tiempo. Un modelo sencillo es la ecuación del calor unidimensional:
+
+$$u_t=a^2u_{xx}.$$
+
+Con determinadas condiciones iniciales y de contorno, podemos obtener una **solución analítica**: una expresión matemática que describe la temperatura y nos ayuda a entender cómo evoluciona.
+
+**2. Un problema de grandes deformaciones.** Ahora imaginemos un deslizamiento de terreno que interactúa con una estructura. El terreno cambia de forma, los materiales pueden comportarse de forma compleja y las zonas de contacto pueden evolucionar. Incluso si conocemos las leyes físicas, encontrar una expresión analítica que satisfaga todas las ecuaciones y condiciones puede resultar extremadamente difícil o no ser posible.
+
+<figure class="landslide-example">
+<img src="https://www.unicef.org/vietnam/sites/unicef.org.vietnam/files/styles/media_large_image/public/UNI642900.webp?itok=IW1-dkcW" alt="Imagen de deslizamiento de terreno facilitada por UNICEF">
+<figcaption>Fuente: <a href="https://www.unicef.org/vietnam/flash-flood-landslide-safety-information">UNICEF Vietnam</a>.</figcaption>
+</figure>
+
+**Las leyes físicas pueden ser conocidas, pero encontrar las funciones que satisfacen todas las ecuaciones y condiciones del problema puede resultar extremadamente complicado.**
+
+> Si no podemos obtener una expresión analítica de la solución, ¿podemos construir una aproximación utilizando un ordenador?
+
+Aquí entran en juego los **MÉTODOS NUMÉRICOS**: permiten calcular soluciones aproximadas y estudiar problemas en los que una solución analítica resulta difícil de obtener o no está disponible. Las aproximaciones deben comprobarse e interpretarse con cuidado.
+
+Las dos perspectivas se complementan. Las soluciones analíticas nos ayudan a comprender las ecuaciones y pueden servir de referencia; **las numéricas amplían los problemas que podemos estudiar**. La elección depende del problema y del objetivo.
+
+## 4. El método de los elementos finitos: aproximar lo continuo
+
+El **método de los elementos finitos (FEM)** es una forma de construir soluciones aproximadas para problemas definidos en un medio continuo. La idea es convertir un problema con infinitos valores posibles de una función en otro con un número finito de incógnitas.
+
+
+Partimos de un dominio continuo $\Omega\subset\mathbb R^d$, donde $d$ es el número de dimensiones. Lo representamos mediante una malla formada por pequeños elementos:
+
+$$\Omega_h=\bigcup_{e=1}^{N_e}\Omega_e.$$
+
+Aquí $\Omega_e$ representa un elemento y $N_e$ el número total de elementos. Según la geometría y los elementos elegidos, $\Omega_h$ puede ser una aproximación del dominio original. Los elementos comparten nodos y, juntos, describen el dominio sobre el que construiremos la solución aproximada.
+
+El siguiente esquema muestra una malla de elementos triangulares sobre una geometría sencilla.
+
+```{=html}
+<div class="learning-widget">
+<svg viewBox="0 0 640 230" role="img" aria-label="Dominio rectangular con diez divisiones horizontales y cuatro verticales, dividido en elementos triangulares">
+<rect x="70" y="35" width="500" height="160" rx="3" fill="#d5e9ec" stroke="#237187" stroke-width="3"/>
+<g stroke="#237187" stroke-width="1.5" fill="none">
+<path d="M120 35V195 M170 35V195 M220 35V195 M270 35V195 M320 35V195 M370 35V195 M420 35V195 M470 35V195 M520 35V195 M70 75H570 M70 115H570 M70 155H570"/>
+<path d="M70 35l50 40 M120 35l50 40 M170 35l50 40 M220 35l50 40 M270 35l50 40 M320 35l50 40 M370 35l50 40 M420 35l50 40 M470 35l50 40 M520 35l50 40 M70 75l50 40 M120 75l50 40 M170 75l50 40 M220 75l50 40 M270 75l50 40 M320 75l50 40 M370 75l50 40 M420 75l50 40 M470 75l50 40 M520 75l50 40 M70 115l50 40 M120 115l50 40 M170 115l50 40 M220 115l50 40 M270 115l50 40 M320 115l50 40 M370 115l50 40 M420 115l50 40 M470 115l50 40 M520 115l50 40 M70 155l50 40 M120 155l50 40 M170 155l50 40 M220 155l50 40 M270 155l50 40 M320 155l50 40 M370 155l50 40 M420 155l50 40 M470 155l50 40 M520 155l50 40"/>
+</g>
+</svg>
+</div>
+```
+
+La imagen siguiente acompaña la idea con una viga tridimensional: la malla representa la geometría y los colores muestran un resultado de la simulación. Imagen de referencia facilitada por la autora; fuente: Autodesk.
+
+```{=html}
+<figure class="engineering-figure"><img src="https://help.autodesk.com/sfdcarticles/img/0EMKf000006Kgbg" alt="Ejemplo de viga tridimensional con malla de elementos finitos y resultado de simulación" loading="lazy"><figcaption>Ejemplo de malla y resultado en una viga 3D. Los elementos aquí son cuadriláteros. Fuente: <a href="https://help.autodesk.com/sfdcarticles/img/0EMKf000006Kgbg">Autodesk</a>.</figcaption></figure>
+```
+
+
+En lugar de buscar directamente la función exacta $u$, construimos una aproximación $u_h$ combinando funciones más sencillas, llamadas **funciones de forma**:
+
+$$\boxed{u_h(\mathbf x)=\sum_{i=1}^{N}U_i\varphi_i(\mathbf x).}$$
+
+Las funciones $\varphi_i$ describen cómo contribuye cada coeficiente $U_i$ a la aproximación. En el ejemplo de elementos lineales de abajo, las funciones de forma tienen forma de «sombrero»: cada una vale uno en su nodo y cero en los demás. Los coeficientes $U_i$ son los valores nodales, es decir, los **grados de libertad** de este ejemplo. En otros problemas los grados de libertad pueden representar, por ejemplo, componentes del desplazamiento.
+
+
+La malla y las funciones de forma son solo una parte del proceso. Mediante una **formulación matemática adecuada**, la discretización y el ensamblaje de las contribuciones de los elementos, obtenemos un sistema algebraico.  Por ejemplo, para un problema de elasticidad lineal estática:
+
+$$\boxed{\mathbf K\mathbf U=\mathbf F.}$$
+
+$\mathbf K$ es la matriz del sistema, $\mathbf U$ reúne los grados de libertad y $\mathbf F$ representa las cargas. En un problema dinámico semidiscretizado puede aparecer, por ejemplo:
+
+$$\mathbf M\ddot{\mathbf U}+\mathbf F_{\mathrm{int}}(\mathbf U)=\mathbf F_{\mathrm{ext}}.$$
+
+Aquí $\mathbf M$ es la matriz de masa, $\ddot{\mathbf U}$ representa las aceleraciones nodales y los términos restantes recogen fuerzas internas y externas. La dependencia temporal sigue presente: todavía hay que resolver la evolución en el tiempo.
+
+::: {.process-strip}
+**Continuo** → **Discretización** → **Sistema de ecuaciones** → **Solución aproximada**
+:::
+
+## 5. ¿Qué ocurre cuando el material experimenta grandes deformaciones?
+
+En una formulación lagrangiana convencional de FEM, la malla acompaña al movimiento del material. Es una estrategia muy útil, pero si el material se deforma mucho, algunos elementos pueden llegar a distorsionarse y dificultar el cálculo. El remallado puede ayudar, aunque conlleva transferir la información a una nueva malla.
+
+| Configuración inicial | Deformación moderada | Gran deformación |
+|:--|:--|:--|
+| Malla regular | Elementos deformados | Elementos muy distorsionados |
+
+![Ejemplo de malla de elementos finitos muy distorsionada durante un problema con grandes deformaciones.](../assets/research-mpm/FEM%20distorted%20meshes.png){.engineering-image}
+
+
+### 5.1. El método de los puntos materiales (MPM)
+
+El **método de los puntos materiales** ofrece una estrategia alternativa especialmente interesante para ciertos problemas con grandes deformaciones:
+
+- Los **puntos materiales** representan el continuo y transportan información, como masa, movimiento y estado del material.
+- Una **malla de fondo** proporciona el soporte para resolver las ecuaciones del movimiento.
+- En cada paso se transfiere información entre puntos materiales y nodos de la malla.
+- En el MPM convencional, la malla de fondo puede restablecerse al final del paso, mientras los puntos conservan su información y su nueva posición.
+
+
+::: {.process-strip}
+**Puntos materiales** → transferencia → **Malla** → cálculo y actualización → **Puntos materiales** → restablecimiento de la malla
+:::
+
+**Seguimos resolviendo las ecuaciones del medio continuo**, pero utilizamos otra estrategia de discretización. MPM no sustituye universalmente a FEM: la elección depende del fenómeno, de los materiales y del objetivo de la simulación.
+
+Este vídeo se muestra una masa granular desplazándose sobre un perfil de terreno real. Los puntos representan el material; la malla de fondo sirve de soporte para el cálculo.
+
+```{=html}
+<figure class="engineering-figure"><video controls muted loop playsinline preload="metadata" aria-label="Simulación bidimensional de una masa granular sobre terreno real"><source src="../valfredda2D.mp4" type="video/mp4"></video><figcaption>Simulación bidimensional de flujo granular sobre terreno real mediante MPM.</figcaption></figure>
+```
+
+[Más información sobre mi investigación con MPM](../research_mpm.qmd).
+
+
+
+## 6. Proyectos y simulaciones reales
+
+Las ecuaciones y los métodos que hemos visto cobran vida cuando los aplicamos a problemas concretos. Los siguientes ejemplos muestran cómo la simulación puede ayudarnos a estudiar el movimiento de materiales, su interacción con estructuras y fenómenos difíciles de reproducir a escala real.
+
+### 1. Un flujo que impacta contra bloques
+
+¿Qué ocurre cuando una masa en movimiento encuentra obstáculos a su paso? En este ejemplo, un **flujo granular impacta contra bloques de madera**. La simulación permite observar la interacción entre el material y los bloques y explorar la respuesta del conjunto.
+
+```{=html}
+<figure class="engineering-figure"><video controls muted loop playsinline preload="metadata" aria-label="Simulación de un flujo granular que impacta contra bloques de madera"><source src="media/flujo-bloques.mp4" type="video/mp4"></video><figcaption>Flujo granular contra bloques de madera.  Singer, Sautter, Larese y colaboradores (2022).</figcaption></figure>
+```
+
+### 2. Una masa granular contra una red de protección
+
+Las redes de protección pueden ayudar a contener masas de material en movimiento. Para estudiar esa interacción, necesitamos representar tanto el flujo como la respuesta de la estructura flexible. En esta línea de trabajo hemos colaborado con [**Geobrugg**](https://www.geobrugg.com/es/index_es.html), empresa especializada en redes y sistemas de protección.
+
+```{=html}
+<a class="geobrugg-logo" href="https://www.geobrugg.com/es/index_es.html" aria-label="Visitar la web de Geobrugg"><img src="https://api.environdec.com/api/v1/Companies/f2562091-ae42-42d9-c290-08da51d8a3c9/logotype" alt="Logotipo de Geobrugg" loading="lazy"></a>
+```
+
+```{=html}
+<figure class="engineering-figure"><video controls muted loop playsinline preload="metadata" aria-label="Simulación de una masa granular que impacta contra una estructura flexible"><source src="media/flujo-red.mp4" type="video/mp4"></video><figcaption>Ejemplo de flujo granular tridimensional que impacta contra una membrana flexible, incluido en la presentación de divulgación.</figcaption></figure>
+```
+
+En el ejemplo se combinan MPM para el material granular y FEM para la membrana: dos métodos pueden trabajar juntos cuando un problema incluye componentes con comportamientos diferentes.
+
+### 3. Una ola generada por un deslizamiento: Lituya Bay
+
+En 1958, un gran deslizamiento en **Lituya Bay, Alaska**, generó una ola extraordinaria. En su trabajo de fin de grado en Física, Lucas Peydró Ferrando estudió este tipo de fenómeno mediante un modelo bidimensional con MPM.
+
+El esquema resume la geometría del deslizamiento y la ola; la animación muestra el modelo numérico. Este es un buen ejemplo de cómo estudiar conjuntamente el movimiento del terreno y el del agua.
+
+![Esquema del deslizamiento y la ola generada en Lituya Bay, a partir de Fritz y colaboradores (2009).](../news/2026-07-27-lituya-bay-tfg/Esquema_Lituya.PNG){.engineering-image}
+
+*Esquema: [Fritz y colaboradores (2009)](https://doi.org/10.1007/s00024-008-0435-4).*
+
+```{=html}
+<figure class="engineering-figure"><video controls muted loop playsinline preload="metadata" aria-label="Simulación numérica del deslizamiento y la ola en Lituya Bay realizada en el TFG de Lucas Peydró Ferrando"><source src="../news/2026-07-27-lituya-bay-tfg/Animacion.mp4" type="video/mp4"></video><figcaption>Simulación de Lituya Bay del TFG de Lucas Peydró Ferrando.</figcaption></figure>
+```
+[Consultar el trabajo completo](https://rua.ua.es/entities/publication/4e988e36-a8d7-469e-a3f6-223cb0eae9dc).
+
+### 4. Capannone: impacto de una ola sobre un edificio
+
+En el proyecto **Capannone**, en el que colaboro con el grupo de Italia, Antonia Larese, empresas y el Gobierno italiano, estudiamos la acción de tsunamis sobre estructuras. El siguiente esquema muestra la configuración del caso en el que la ola impacta sobre el **lado largo** del edificio. La simulación permite explorar la interacción del agua con la estructura y las fuerzas que puede experimentar.
+
+![Esquema del caso Capannone con impacto de la ola sobre el lado largo del edificio.](media/capannone-esquema.png){.engineering-image}
+
+*Configuración del problema: impacto sobre el lado largo. Material del proyecto RELUIS, Università di Padova.*
+
+```{=html}
+<figure class="engineering-figure"><video controls muted loop playsinline preload="metadata" aria-label="Simulación del impacto de una ola sobre el lado largo del edificio en el proyecto Capannone"><source src="media/capannone-lado-largo.mp4" type="video/mp4"></video><figcaption>Simulación del impacto sobre el lado largo del edificio.</figcaption></figure>
+```
+
+### 5. MPM también en el cine: la nieve de *Frozen*
+
+Las grandes deformaciones no aparecen únicamente en ingeniería. También son importantes cuando queremos representar nieve en movimiento. Walt Disney Animation Studios utilizó MPM para simular la nieve de *Frozen*. En este caso quisieron hacer dibujos animados pero basados en **física**, y por eso desarrollaron un modelo de nieve que reproduce su comportamiento y permite generar animaciones realistas.
+
+```{=html}
+<div class="example-embed"><iframe src="https://www.youtube-nocookie.com/embed/O0kyDKu8K-k" title="A Material Point Method for Snow Simulation, Disney Animation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+```
+
+[Ver el vídeo en YouTube](https://www.youtube.com/watch?v=O0kyDKu8K-k) · [Publicación técnica de Disney Animation](https://www.disneyanimation.com/publications/a-material-point-method-for-snow-simulation/).
+
+### 6. Simulación de la catástrofe de  Nepal
+
+Este vídeo, realizado por el grupo de Johan Gaume de ETH Zurich, ofrece otro ejemplo interesante para pensar en la simulación de fenómenos naturales y sus aplicaciones.
+
+```{=html}
+<div class="instagram-example"><iframe src="https://www.instagram.com/reel/Dc-YyUmNS_h/embed/" title="Vídeo externo sobre Nepal compartido en Instagram" loading="lazy" allowfullscreen></iframe></div>
+```
+
+[Ver el vídeo original en Instagram](https://www.instagram.com/reel/Dc-YyUmNS_h/).
+
+
+```{=html}
+<nav class="news-navigation" aria-label="Navegación de Outreach">
+  <a class="news-navigation-all" href="../outreach.html">Todos los artículos</a>
+  <a class="news-navigation-next" href="fourier-fem.html">
+    <span class="news-navigation-label">Recurso complementario <span aria-hidden="true">→</span></span>
+    <span class="news-navigation-title">Fourier y elementos finitos: una idea compartida</span>
+  </a>
+</nav>
+```
+
+```{=html}
+<script src="fem-mpm.js" defer></script>
+```
